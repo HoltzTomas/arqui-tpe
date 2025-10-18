@@ -3,6 +3,7 @@
 #include <lib.h>
 #include <moduleLoader.h>
 #include <naiveConsole.h>
+#include <videoDriver.h>
 
 extern uint8_t text;
 extern uint8_t rodata;
@@ -81,24 +82,25 @@ void * initializeKernelBinary()
 }
 
 int main()
-{	
-	ncPrint("[Kernel Main]");
-	ncNewline();
-	ncPrint("  Sample code module at 0x");
-	ncPrintHex((uint64_t)sampleCodeModuleAddress);
-	ncNewline();
-	ncPrint("  Calling the sample code module returned: ");
-	ncPrintHex(((EntryPoint)sampleCodeModuleAddress)());
-	ncNewline();
-	ncNewline();
+{
+	// Clear screen with black background
+	fillVideoMemory(0x00000000);
 
-	ncPrint("  Sample data module at 0x");
-	ncPrintHex((uint64_t)sampleDataModuleAddress);
-	ncNewline();
-	ncPrint("  Sample data module contents: ");
-	ncPrint((char*)sampleDataModuleAddress);
-	ncNewline();
+	// Draw test rectangles to verify video mode works
+	// Red rectangle (top-left)
+	drawRectangle(0x00FF0000, 100, 100, 50, 50);
 
-	ncPrint("[Finished]");
+	// Green rectangle (top-right)
+	drawRectangle(0x0000FF00, 100, 100, 200, 50);
+
+	// Blue rectangle (bottom-left)
+	drawRectangle(0x000000FF, 100, 100, 50, 200);
+
+	// White rectangle (bottom-right)
+	drawRectangle(0x00FFFFFF, 100, 100, 200, 200);
+
+	// Yellow rectangle (center)
+	drawRectangle(0x00FFFF00, 80, 80, 125, 125);
+
 	return 0;
 }

@@ -1,5 +1,8 @@
 GLOBAL cpuVendor
 GLOBAL readKeyboardPort
+GLOBAL getSecond
+GLOBAL getMinute
+GLOBAL getHour
 
 section .text
 	
@@ -32,6 +35,42 @@ readKeyboardPort:
 	mov rbp, rsp
 
 	in al, 0x60
+
+	mov rsp, rbp
+	pop rbp
+	ret
+
+getSecond:
+	push rbp
+	mov rbp, rsp
+
+	mov al, 0x00
+	out 0x70, al
+	in al, 0x71
+
+	mov rsp, rbp
+	pop rbp
+	ret
+
+getMinute:
+	push rbp
+	mov rbp, rsp
+
+	mov al, 0x02
+	out 0x70, al
+	in al, 0x71
+
+	mov rsp, rbp
+	pop rbp
+	ret
+
+getHour:
+	push rbp
+	mov rbp, rsp
+
+	mov al, 0x04
+	out 0x70, al
+	in al, 0x71
 
 	mov rsp, rbp
 	pop rbp

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <keyboard.h>
 #include <videoDriver.h>
+#include <time.h>
 
 int32_t syscallDispatcher(Registers * regs) {
 	int32_t syscall_num = regs->rax;
@@ -95,9 +96,10 @@ int32_t sys_set_text_color(uint32_t color) {
 }
 
 int32_t sys_get_ticks(void) {
-	return 0;
+	return get_ticks();
 }
 
 int32_t sys_sleep(uint32_t ms) {
+	sleep_ms(ms);
 	return 0;
 }

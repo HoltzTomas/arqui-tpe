@@ -7,6 +7,8 @@
 #include <fonts.h>
 #include <idtLoader.h>
 #include <interrupts.h>
+#include <syscallDispatcher.h>
+#include <time.h>
 
 extern uint8_t text;
 extern uint8_t rodata;
@@ -133,10 +135,98 @@ int main()
 
 	print("Phase 3: IDT and Interrupts - COMPLETE!\n");
 	print("Phase 4: Keyboard Driver - COMPLETE!\n");
+	print("Phase 5: Syscall Interface - COMPLETE!\n");
+	print("Phase 6: Time & RTC Driver - COMPLETE!\n");
 	newLine();
 
-	print("Type anything to test keyboard (press Enter when done):\n");
-	print("> ");
+	print("=== SYSCALL TESTING SUITE ===\n");
+	newLine();
+
+	print("Test 1: Screen Dimensions\n");
+	print("  Width: ");
+	printDec(sys_get_screen_width());
+	print(" px\n");
+	print("  Height: ");
+	printDec(sys_get_screen_height());
+	print(" px\n");
+	newLine();
+
+	print("Test 2: Video Syscalls\n");
+	print("  Drawing red rectangle at (50, 50)...\n");
+	sys_draw_rect(0x00FF0000, 100, 50, 50, 50);
+	print("  Drawing blue pixel at (200, 100)...\n");
+	sys_put_pixel(0x000000FF, 200, 100);
+	print("  Done!\n");
+	newLine();
+
+	print("Test 3: Font Syscalls\n");
+	print("  Original size (2): This is size 2\n");
+	sys_set_font_size(3);
+	print("  Enlarged (3): BIG TEXT\n");
+	sys_set_font_size(1);
+	print("  Small (1): tiny text\n");
+	sys_set_font_size(2);
+	print("  Back to normal (2)\n");
+	newLine();
+
+	print("Test 4: Color Syscalls\n");
+	sys_set_text_color(0x00FF0000);
+	print("  RED ");
+	sys_set_text_color(0x0000FF00);
+	print("GREEN ");
+	sys_set_text_color(0x000000FF);
+	print("BLUE\n");
+	sys_set_text_color(0x00FFFFFF);
+	newLine();
+
+	print("Test 5: I/O Syscalls\n");
+	print("  Testing sys_putchar: ");
+	sys_putchar('H');
+	sys_putchar('i');
+	sys_putchar('!');
+	sys_putchar('\n');
+	newLine();
+
+	print("Test 6: Time & RTC\n");
+	print("  Current time: ");
+	printDec(get_hours());
+	print(":");
+	if (get_minutes() < 10) print("0");
+	printDec(get_minutes());
+	print(":");
+	if (get_seconds() < 10) print("0");
+	printDec(get_seconds());
+	newLine();
+
+	uint64_t ticks_before = get_ticks();
+	print("  Ticks: ");
+	printDec(ticks_before);
+	newLine();
+
+	print("  Sleeping 1 second...\n");
+	sleep_ms(1000);
+
+	uint64_t ticks_after = get_ticks();
+	print("  Ticks after sleep: ");
+	printDec(ticks_after);
+	print(" (difference: ");
+	printDec(ticks_after - ticks_before);
+	print(" ticks, should be ~18)\n");
+	newLine();
+
+	print("Test 7: Read Syscall\n");
+	print("  Type something and press Enter:\n");
+	print("  > ");
+	char buffer[64];
+	int bytes_read = sys_read(0, buffer, 64);
+	print("  You typed ");
+	printDec(bytes_read);
+	print(" characters: ");
+	sys_write(1, buffer, bytes_read);
+	newLine();
+
+	print("\n=== ALL SYSCALLS TESTED ===\n");
+	print("System ready. Halting...\n");
 
 	while(1) {
 		_hlt();

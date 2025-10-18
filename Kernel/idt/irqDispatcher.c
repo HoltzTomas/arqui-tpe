@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <keyboard.h>
+#include <time.h>
 
 static uint8_t int_20();
 static uint8_t int_21();
@@ -17,6 +18,7 @@ uint8_t irqDispatcher(uint64_t irq) {
 }
 
 static uint8_t int_20() {
+	timer_handler();
 	return 0;
 }
 

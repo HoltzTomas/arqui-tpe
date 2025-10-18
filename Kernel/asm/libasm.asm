@@ -1,4 +1,5 @@
 GLOBAL cpuVendor
+GLOBAL readKeyboardPort
 
 section .text
 	
@@ -21,6 +22,16 @@ cpuVendor:
 	mov rax, rdi
 
 	pop rbx
+
+	mov rsp, rbp
+	pop rbp
+	ret
+
+readKeyboardPort:
+	push rbp
+	mov rbp, rsp
+
+	in al, 0x60
 
 	mov rsp, rbp
 	pop rbp

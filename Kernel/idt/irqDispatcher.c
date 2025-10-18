@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <keyboard.h>
 
 static uint8_t int_20();
 static uint8_t int_21();
@@ -20,5 +21,6 @@ static uint8_t int_20() {
 }
 
 static uint8_t int_21() {
+	keyboard_handler();
 	return 0;
 }

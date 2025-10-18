@@ -6,6 +6,7 @@
 #include <videoDriver.h>
 #include <fonts.h>
 #include <idtLoader.h>
+#include <interrupts.h>
 
 extern uint8_t text;
 extern uint8_t rodata;
@@ -131,20 +132,15 @@ int main()
 	newLine();
 
 	print("Phase 3: IDT and Interrupts - COMPLETE!\n");
+	print("Phase 4: Keyboard Driver - COMPLETE!\n");
 	newLine();
 
-	print("Testing exception handling in 3 seconds...\n");
+	print("Type anything to test keyboard (press Enter when done):\n");
+	print("> ");
 
-	for (volatile int i = 0; i < 100000000; i++);
-
-	print("Triggering division by zero NOW!\n");
-	newLine();
-
-	int a = 42;
-	int b = 0;
-	int result = a / b;
-
-	print("This line should never execute!\n");
+	while(1) {
+		_hlt();
+	}
 
 	return 0;
 }

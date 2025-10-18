@@ -1,6 +1,7 @@
 #include <syscallDispatcher.h>
 #include <fonts.h>
 #include <stddef.h>
+#include <keyboard.h>
 
 int32_t syscallDispatcher(Registers * regs) {
 	int32_t syscall_num = regs->rax;
@@ -30,5 +31,5 @@ int32_t sys_clear_screen(void) {
 }
 
 int32_t sys_get_character_without_display(void) {
-	return 0;
+	return keyboard_read_char();
 }

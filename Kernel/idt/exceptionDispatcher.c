@@ -1,6 +1,7 @@
 #include <fonts.h>
 #include <interrupts.h>
 #include <stdint.h>
+#include <keyboard.h>
 
 static const char * reg_names[18] = {
 	"RAX", "RBX", "RCX", "RDX", "RBP", "RDI", "RSI", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "RSP", "RIP", "RFLAGS"
@@ -30,7 +31,7 @@ static void waitForKey(char key) {
 	picSlaveMask(NO_INTERRUPTS);
 
 	while (1) {
-		c = 0;
+		c = keyboard_read_char();
 		if (c == key) break;
 	}
 

@@ -4,6 +4,7 @@
 #include <moduleLoader.h>
 #include <naiveConsole.h>
 #include <videoDriver.h>
+#include <fonts.h>
 
 extern uint8_t text;
 extern uint8_t rodata;
@@ -84,23 +85,51 @@ void * initializeKernelBinary()
 int main()
 {
 	// Clear screen with black background
-	fillVideoMemory(0x00000000);
+	clear();
 
-	// Draw test rectangles to verify video mode works
-	// Red rectangle (top-left)
-	drawRectangle(0x00FF0000, 100, 100, 50, 50);
+	// Test the font system - Phase 2
+	print("Hello World from x64BareBones!\n");
+	print("Phase 2: Bitmap Font System - WORKING!\n");
+	newLine();
 
-	// Green rectangle (top-right)
-	drawRectangle(0x0000FF00, 100, 100, 200, 50);
+	print("Testing text rendering:\n");
+	print("  - Regular text\n");
+	print("  - Numbers: 0123456789\n");
+	print("  - Special chars: !@#$%^&*()\n");
+	newLine();
 
-	// Blue rectangle (bottom-left)
-	drawRectangle(0x000000FF, 100, 100, 50, 200);
+	print("Testing color output:\n");
+	setTextColor(0x00FF0000); // Red
+	print("  RED TEXT\n");
+	setTextColor(0x0000FF00); // Green
+	print("  GREEN TEXT\n");
+	setTextColor(0x000000FF); // Blue
+	print("  BLUE TEXT\n");
+	setTextColor(0x00FFFFFF); // White
+	print("  WHITE TEXT\n");
+	newLine();
 
-	// White rectangle (bottom-right)
-	drawRectangle(0x00FFFFFF, 100, 100, 200, 200);
+	print("Testing number printing:\n");
+	print("  Decimal: ");
+	printDec(12345);
+	newLine();
+	print("  Hexadecimal: ");
+	printHex(0xABCD);
+	newLine();
+	print("  Binary: ");
+	printBin(0b11010101);
+	newLine();
+	newLine();
 
-	// Yellow rectangle (center)
-	drawRectangle(0x00FFFF00, 80, 80, 125, 125);
+	print("Video driver info:\n");
+	print("  Resolution: ");
+	printDec(getWindowWidth());
+	print("x");
+	printDec(getWindowHeight());
+	newLine();
+	newLine();
+
+	print("Ready for Phase 3: IDT and Interrupts!\n");
 
 	return 0;
 }

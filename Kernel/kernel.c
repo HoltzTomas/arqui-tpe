@@ -5,6 +5,7 @@
 #include <naiveConsole.h>
 #include <videoDriver.h>
 #include <fonts.h>
+#include <idtLoader.h>
 
 extern uint8_t text;
 extern uint8_t rodata;
@@ -84,10 +85,10 @@ void * initializeKernelBinary()
 
 int main()
 {
-	// Clear screen with black background
+	load_idt();
+
 	clear();
 
-	// Test the font system - Phase 2
 	print("Hello World from x64BareBones!\n");
 	print("Phase 2: Bitmap Font System - WORKING!\n");
 	newLine();
@@ -129,7 +130,21 @@ int main()
 	newLine();
 	newLine();
 
-	print("Ready for Phase 3: IDT and Interrupts!\n");
+	print("Phase 3: IDT and Interrupts - COMPLETE!\n");
+	newLine();
+
+	print("Testing exception handling in 3 seconds...\n");
+
+	for (volatile int i = 0; i < 100000000; i++);
+
+	print("Triggering division by zero NOW!\n");
+	newLine();
+
+	int a = 42;
+	int b = 0;
+	int result = a / b;
+
+	print("This line should never execute!\n");
 
 	return 0;
 }

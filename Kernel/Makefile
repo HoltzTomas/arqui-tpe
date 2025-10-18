@@ -1,7 +1,7 @@
 include Makefile.inc
 
 KERNEL=kernel.bin
-SOURCES=$(wildcard *.c ./drivers/*.c)
+SOURCES=$(wildcard *.c ./drivers/*.c ./idt/*.c)
 SOURCES_ASM=$(wildcard asm/*.asm)
 HOT_OBJECTS=fonts.o  # Compiled with -O3 for performance (hot path functions)
 OBJECTS=$(SOURCES:.c=.o)

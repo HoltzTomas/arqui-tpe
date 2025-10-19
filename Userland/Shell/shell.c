@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <system.h>
+#include <syscalls.h>
 
 #define BUFFER_SIZE 512
 
@@ -18,6 +19,7 @@ int cmd_divzero(void);
 int cmd_invalidop(void);
 int cmd_fontsize(void);
 int cmd_tron(void);
+int cmd_regs(void);
 
 typedef struct {
     const char *name;
@@ -33,6 +35,7 @@ Command commands[] = {
     {"invalidop", cmd_invalidop},
     {"fontsize", cmd_fontsize},
     {"tron", cmd_tron},
+    {"regs", cmd_regs},
 };
 
 #define CMD_COUNT (sizeof(commands) / sizeof(Command))
@@ -149,5 +152,37 @@ int cmd_tron(void) {
     typedef int (*EntryPoint)();
     ((EntryPoint)tronModuleAddress)();
     clear_screen();
+    return 0;
+}
+
+int cmd_regs(void) {
+    uint64_t regs[18];
+    int result = sys_get_regs(regs);
+
+    if (!result) {
+        printf("No exception snapshot available\n");
+        return 0;
+    }
+
+    printf("Exception Register Snapshot:\n");
+    printf("RAX: %x\n", (unsigned int)regs[0]);
+    printf("RBX: %x\n", (unsigned int)regs[1]);
+    printf("RCX: %x\n", (unsigned int)regs[2]);
+    printf("RDX: %x\n", (unsigned int)regs[3]);
+    printf("RSI: %x\n", (unsigned int)regs[4]);
+    printf("RDI: %x\n", (unsigned int)regs[5]);
+    printf("RBP: %x\n", (unsigned int)regs[6]);
+    printf("RSP: %x\n", (unsigned int)regs[7]);
+    printf("R8:  %x\n", (unsigned int)regs[8]);
+    printf("R9:  %x\n", (unsigned int)regs[9]);
+    printf("R10: %x\n", (unsigned int)regs[10]);
+    printf("R11: %x\n", (unsigned int)regs[11]);
+    printf("R12: %x\n", (unsigned int)regs[12]);
+    printf("R13: %x\n", (unsigned int)regs[13]);
+    printf("R14: %x\n", (unsigned int)regs[14]);
+    printf("R15: %x\n", (unsigned int)regs[15]);
+    printf("RIP: %x\n", (unsigned int)regs[16]);
+    printf("RSP: %x\n", (unsigned int)regs[17]);
+
     return 0;
 }

@@ -4,6 +4,7 @@
 #include <keyboard.h>
 #include <videoDriver.h>
 #include <time.h>
+#include <interrupts.h>
 
 int32_t syscallDispatcher(Registers * regs) {
 	int32_t syscall_num = regs->rax;
@@ -27,6 +28,7 @@ int32_t syscallDispatcher(Registers * regs) {
 		case 0x40: return sys_clear_screen();
 		case 0x41: return sys_get_character_without_display();
 		case 0x42: return keyboard_read_char_nonblocking();
+		case 0x43: return get_exception_snapshot((uint64_t *) regs->rdi);
 
 		default: return -1;
 	}

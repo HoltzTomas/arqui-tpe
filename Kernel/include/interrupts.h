@@ -32,4 +32,7 @@ void picSlaveMask(uint8_t mask);   // Set IRQ mask for slave PIC (IRQ 8-15)
 #define KEYBOARD_PIC_MASTER 0xFD  // Enable IRQ1 (bit 1 clear)
 #define NO_INTERRUPTS       0xFF  // Disable all IRQs (all bits set)
 
+// Exception snapshot functions
+int get_exception_snapshot(uint64_t * dest);
+
 #endif

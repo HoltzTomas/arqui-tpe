@@ -1,18 +1,20 @@
 include Makefile.inc
 
-SAMPLE_DATA=0001-sampleDataModule.bin
+all: libc libsys shell
 
-all: sampleCodeModule sampleDataModule
+libc:
+	cd libc; make all
 
-sampleCodeModule:
-	cd SampleCodeModule; make
+libsys:
+	cd libsys; make all
 
-sampleDataModule:
-	printf "This is sample data." >> $(SAMPLE_DATA) && dd if=/dev/zero bs=1 count=1 >> $(SAMPLE_DATA)
+shell:
+	cd Shell; make
 
 clean:
-	cd SampleCodeModule; make clean
-	rm -rf *.bin
+	cd libc; make clean
+	cd libsys; make clean
+	cd Shell; make clean
+	rm -rf *.bin *.a
 
-
-.PHONY: sampleCodeModule all clean
+.PHONY: libc libsys shell all clean

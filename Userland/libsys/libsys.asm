@@ -11,6 +11,7 @@ GLOBAL sys_get_ticks
 GLOBAL sys_sleep
 GLOBAL sys_clear_screen
 GLOBAL sys_get_char
+GLOBAL sys_get_char_nonblocking
 
 section .text
 
@@ -132,6 +133,15 @@ sys_get_char:
     push rbp
     mov rbp, rsp
     mov rax, 0x41
+    int 0x80
+    mov rsp, rbp
+    pop rbp
+    ret
+
+sys_get_char_nonblocking:
+    push rbp
+    mov rbp, rsp
+    mov rax, 0x42
     int 0x80
     mov rsp, rbp
     pop rbp

@@ -68,6 +68,13 @@ char keyboard_read_char() {
     return get_buffer_nowait();
 }
 
+char keyboard_read_char_nonblocking() {
+    if (!keyboard_has_input()) {
+        return 0;
+    }
+    return get_buffer_nowait();
+}
+
 static char convert_scan(uint8_t scan) {
     if (scan >= 128) return 0;
 

@@ -16,5 +16,6 @@ uint64_t sys_get_ticks(void);
 int32_t sys_sleep(uint32_t ms);
 int32_t sys_clear_screen(void);
 char sys_get_char(void);
+char sys_get_char_nonblocking(void);
 
 #endif

@@ -12,6 +12,7 @@
 
 void keyboard_handler(void);
 char keyboard_read_char(void);
+char keyboard_read_char_nonblocking(void);
 int keyboard_has_input(void);
 
 #endif

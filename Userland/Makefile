@@ -1,6 +1,6 @@
 include Makefile.inc
 
-all: libc libsys shell
+all: libc libsys shell tron
 
 libc:
 	cd libc; make all
@@ -11,10 +11,14 @@ libsys:
 shell:
 	cd Shell; make
 
+tron:
+	cd Tron; make
+
 clean:
 	cd libc; make clean
 	cd libsys; make clean
 	cd Shell; make clean
+	cd Tron; make clean
 	rm -rf *.bin *.a
 
-.PHONY: libc libsys shell all clean
+.PHONY: libc libsys shell tron all clean

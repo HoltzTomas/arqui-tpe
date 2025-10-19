@@ -8,6 +8,8 @@
 static char buffer[BUFFER_SIZE];
 static int buf_len = 0;
 
+static void * const tronModuleAddress = (void*)0x500000;
+
 int cmd_help(void);
 int cmd_clear(void);
 int cmd_time(void);
@@ -15,6 +17,7 @@ int cmd_echo(void);
 int cmd_divzero(void);
 int cmd_invalidop(void);
 int cmd_fontsize(void);
+int cmd_tron(void);
 
 typedef struct {
     const char *name;
@@ -29,6 +32,7 @@ Command commands[] = {
     {"divzero", cmd_divzero},
     {"invalidop", cmd_invalidop},
     {"fontsize", cmd_fontsize},
+    {"tron", cmd_tron},
 };
 
 #define CMD_COUNT (sizeof(commands) / sizeof(Command))
@@ -138,5 +142,12 @@ int cmd_fontsize(void) {
     } else {
         printf("Usage: fontsize [1-3]\n");
     }
+    return 0;
+}
+
+int cmd_tron(void) {
+    typedef int (*EntryPoint)();
+    ((EntryPoint)tronModuleAddress)();
+    clear_screen();
     return 0;
 }
